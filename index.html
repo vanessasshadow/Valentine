@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine - Virtual Lovebox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="mode-selector">
+      <button class="mode-btn active" data-mode="send">Send Love ❤️</button>
+      <button class="mode-btn" data-mode="receive">Receive Love 💌</button>
+    </div>
+
+    <!-- Send Mode -->
+    <div id="send-mode" class="mode-panel active">
+      <div class="love-card">
+        <h1>Send a Love Note</h1>
+        <p class="subtitle">Write something special for your loved one</p>
+        
+        <div class="form-group">
+          <label for="recipient">To:</label>
+          <input type="text" id="recipient" placeholder="Your special someone" />
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Your Message:</label>
+          <textarea id="message" rows="6" placeholder="Write your love note here..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Choose a theme:</label>
+          <div class="theme-selector">
+            <button class="theme-btn active" data-theme="hearts">❤️ Hearts</button>
+            <button class="theme-btn" data-theme="roses">🌹 Roses</button>
+            <button class="theme-btn" data-theme="stars">⭐ Stars</button>
+          </div>
+        </div>
+        
+        <button class="send-btn" id="send-btn">Send Love Note 💕</button>
+        
+        <div class="sent-confirmation" id="sent-confirmation">
+          <span class="check-icon">✓</span>
+          Love note sent successfully!
+        </div>
+      </div>
+    </div>
+
+    <!-- Receive Mode -->
+    <div id="receive-mode" class="mode-panel">
+      <div class="lovebox-container">
+        <div class="lovebox" id="lovebox">
+          <div class="lovebox-lid"></div>
+          <div class="lovebox-body">
+            <div class="notification-badge" id="badge">1</div>
+            <div class="heart-pulse"></div>
+          </div>
+        </div>
+        
+        <p class="instruction">Tap the box to open your love note</p>
+      </div>
+
+      <!-- Love Note Display -->
+      <div class="love-note-display" id="love-note-display">
+        <button class="close-note" id="close-note">×</button>
+        <div class="note-content">
+          <div class="note-header">
+            <span class="from-text">From: <span id="note-from"></span></span>
+          </div>
+          <div class="note-message" id="note-message"></div>
+        </div>
+        <div class="animation-overlay" id="animation-overlay"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
